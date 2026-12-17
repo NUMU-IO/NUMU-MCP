@@ -85,7 +85,7 @@ aws secretsmanager create-secret --name numu-mcp/access-token \
 - **Secrets:** `NUMU_MCP_ACCESS_TOKEN` → from the Secrets Manager ARN above.
 - **No volumes.** (If you ever choose `sqlite` here you'd need an EFS mount, which
   defeats the point — don't.)
-- Logs → CloudWatch (the server logs to stderr).
+- Logs: `docker logs numu-mcp-prod` (rotated local files; the server logs to stderr).
 
 ### 4. ALB + target group
 - Target group protocol **HTTP**, port **8765**.

@@ -23,15 +23,6 @@ services:
     image: ${NUMU_MCP_IMAGE:?NUMU_MCP_IMAGE must be set (e.g. ghcr.io/numu-io/numu-mcp:prod)}
     container_name: numu-mcp-prod
     restart: unless-stopped
-    logging:
-      driver: awslogs
-      options:
-        awslogs-region: eu-west-1
-        awslogs-group: /numu/prod/mcp
-        awslogs-create-group: "true"
-        awslogs-stream: mcp
-        mode: non-blocking
-        max-buffer-size: 4m
     environment:
       # Hosted multi-tenant pass-through: transport=http with NO access token.
       - NUMU_MCP_TRANSPORT=http
